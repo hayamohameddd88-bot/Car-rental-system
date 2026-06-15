@@ -1,0 +1,9 @@
+select* from Car
+select* from Customer
+select* from Dealership
+select* from Delivery
+select* from LoyaltyPoints
+select* from Payment
+select* from Driver
+select* from Rental
+select* from Insurance;

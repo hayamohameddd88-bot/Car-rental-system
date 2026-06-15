@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RentCar | Complete Your Booking</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Noto+Sans+Arabic:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --primary: #00b3a4;
+      /* Teal theme from homepagrerentcar.html[cite: 1] */
+      --primary-dark: #008f83;
+      --dark: #0f172a;
+      --muted: #64748b;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --radius: 20px;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      --border: #e2e8f0;
+    }
+
+    [lang="ar"] {
+      font-family: "Noto Sans Arabic", sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--primary);
+      height: 80px;
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      margin-left: 10px;
+      font-size: 24px;
+      font-weight: 800;
+      color: white;
+      text-decoration: none;
+    }
+
+    .lang-switch {
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .booking-wrapper {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      gap: 30px;
+      padding: 40px 0;
+    }
+
+    .section-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--primary);
+      border-bottom: 1px solid var(--bg);
+      padding-bottom: 10px;
+    }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    input {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      background: #f0fdfa;
+    }
+
+    .options-row {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .opt-box {
+      flex: 1;
+      border: 1px solid var(--border);
+      padding: 20px;
+      border-radius: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .opt-box i {
+      font-size: 22px;
+      margin-bottom: 8px;
+      display: block;
+      color: var(--muted);
+    }
+
+    .opt-box.active {
+      border-color: var(--primary);
+      background: #f0fdfa;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .car-placeholder {
+      width: 100%;
+      height: 180px;
+      background: linear-gradient(135deg, #e0f2f1 0%, #ffffff 100%);
+      border: 2px dashed var(--primary);
+      border-radius: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: var(--primary);
+      text-align: center;
+      padding: 20px;
+    }
+
+    .summary-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 100px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    .total-row {
+      border-top: 2px dashed var(--border);
+      margin-top: 20px;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--primary);
+    }
+
+    .book-btn {
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 18px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 25px;
+      transition: 0.3s;
+    }
+
+    @media (max-width: 900px) {
+      .booking-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-form {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container nav">
+      <a href="homepagrerentcar.html" class="logo">RentCar</a>
+      <!-- Verbatim reference[cite: 1] -->
+      <div class="lang-switch" onclick="toggleLanguage()">
+        <i class="fas fa-globe"></i>
+        <span id="lang-text">English</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="booking-wrapper">
+      <main>
+        <!-- Driver Info Section -->
+        <div class="section-card">
+          <div class="section-title">
+            <i class="fas fa-id-card"></i>
+            <span data-t="driver_info">Driver Details</span>
+          </div>
+          <div class="grid-form">
+            <div class="form-group">
+              <label data-t="first_name">First Name</label><input type="text" id="driverFirst" name="given-name"
+                required minlength="2" maxlength="50" autocomplete="given-name"
+                pattern="[A-Za-z\u0600-\u06FF][A-Za-z\u0600-\u06FF\s'\-]{0,49}"
+                title="2–50 characters: letters (Arabic or English), spaces, hyphen, or apostrophe"
+                placeholder="First Name" />
+            </div>
+            <div class="form-group">
+              <label data-t="last_name">Last Name</label><input type="text" id="driverLast" name="family-name" required
+                minlength="2" maxlength="50" autocomplete="family-name"
+                pattern="[A-Za-z\u0600-\u06FF][A-Za-z\u0600-\u06FF\s'\-]{0,49}"
+                title="2–50 characters: letters (Arabic or English), spaces, hyphen, or apostrophe"
+                placeholder="Last Name" />
+            </div>
+            <div class="form-group">
+              <label data-t="email">Email Address</label><input type="email" id="driverEmail" name="email" required
+                autocomplete="email" pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+                title="Valid email address" placeholder="email@example.com" />
+            </div>
+            <div class="form-group">
+              <label data-t="license_num">License Number</label><input type="text" id="driverLicense" name="license"
+                required maxlength="20" pattern="[A-Za-z0-9\-\/]{6,20}"
+                title="6–20 characters: letters, numbers, hyphens or slashes (e.g. DL-EG-12345 or 12345678901234)"
+                placeholder="e.g. DL-EG-12345" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Rental Dates Section -->
+        <div class="section-card">
+          <div class="section-title">
+            <i class="fas fa-calendar-alt"></i>
+            <span data-t="dates_title">Rental Dates</span>
+          </div>
+          <div class="grid-form">
+            <div class="form-group">
+              <label data-t="start_date_label">Start Date</label><input type="date" id="startDate" required />
+            </div>
+            <div class="form-group">
+              <label data-t="end_date_label">End Date</label><input type="date" id="endDate" required />
+            </div>
+          </div>
+          <div id="dates-info" style="
+                margin-top: 14px;
+                color: var(--muted);
+                font-size: 14px;
+                font-weight: 600;
+              "></div>
+        </div>
+
+        <!-- Pickup Method Section -->
+        <div class="section-card">
+          <div class="section-title">
+            <i class="fas fa-map-marker-alt"></i>
+            <span data-t="delivery_title">Pickup Method</span>
+          </div>
+          <div class="options-row">
+            <div class="opt-box active" id="del-dealer" onclick="setDelivery('dealer')">
+              <i class="fas fa-store"></i>
+              <span data-t="at_dealer">Office Pickup</span>
+            </div>
+            <div class="opt-box" id="del-home" onclick="setDelivery('home')">
+              <i class="fas fa-house-user"></i>
+              <span data-t="at_home">Home Delivery</span>
+            </div>
+          </div>
+          <div id="address-container" style="display: none">
+            <div class="form-group">
+              <label data-t="address">Delivery Address</label><input type="text" id="deliveryAddress" name="address"
+                autocomplete="street-address" minlength="10" maxlength="200" inputmode="text"
+                pattern="[A-Za-z0-9\u0600-\u06FF\s,.،\-\/#]{10,200}"
+                title="At least 10 characters: building, street, area, city"
+                placeholder="Building, street, area, city" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Section -->
+        <div class="section-card">
+          <div class="section-title">
+            <i class="fas fa-credit-card"></i>
+            <span data-t="payment_title">Payment Method</span>
+          </div>
+          <div class="options-row">
+            <div class="opt-box active" id="pay-visa" onclick="setPayment('visa')">
+              <i class="fab fa-cc-visa"></i>
+              <span data-t="pay_visa">Visa / Card</span>
+            </div>
+            <div class="opt-box" id="pay-cash" onclick="setPayment('cash')">
+              <i class="fas fa-money-bill-wave"></i>
+              <span data-t="pay_cash">Cash on Pickup</span>
+            </div>
+          </div>
+          <div id="card-inputs" class="grid-form">
+            <input type="text" id="cardNumber" name="cc-number" inputmode="numeric" autocomplete="cc-number"
+              placeholder="Card Number" maxlength="19" pattern="[0-9]{13,19}" title="13–19 digits, numbers only"
+              style="grid-column: span 2" required />
+            <input type="text" id="cardExpiry" name="cc-exp" inputmode="numeric" autocomplete="cc-exp"
+              placeholder="MM/YY" maxlength="5" pattern="(0[1-9]|1[0-2])\/([0-9]{2})"
+              title="Expiry as MM/YY (month 01–12)" required />
+            <input type="password" id="cardCvv" name="cc-csc" inputmode="numeric" autocomplete="cc-csc"
+              placeholder="CVV" maxlength="4" pattern="[0-9]{3,4}" title="3 or 4 digits" required />
+          </div>
+          <div id="cash-note" style="display: none; color: var(--primary); font-weight: 600" data-t="cash_msg">
+            Payment will be collected at the pickup point.
+          </div>
+        </div>
+      </main>
+
+      <aside>
+        <div class="summary-card">
+          <!-- Vehicle Placeholder -->
+          <div class="car-placeholder">
+            <i class="fas fa-car" style="font-size: 40px; margin-bottom: 10px"></i>
+            <h3 id="sum-name" style="font-weight: 800">Selected Vehicle</h3>
+            <p style="font-size: 12px; opacity: 0.8" data-t="car_ready">
+              Vehicle Details Loaded
+            </p>
+          </div>
+
+          <div class="price-row">
+            <span data-t="daily">Daily Rate</span><span id="sum-price">0 EGP</span>
+          </div>
+          <div class="price-row">
+            <span id="sum-subtotal-label" data-t="subtotal">Subtotal</span><span id="sum-subtotal">0 EGP</span>
+          </div>
+          <div class="price-row">
+            <span data-t="fees">Service Fees</span><span>150 EGP</span>
+          </div>
+          <div class="total-row">
+            <span data-t="total">Total</span><span id="sum-total">150 EGP</span>
+          </div>
+
+          <button class="book-btn" id="book-btn" data-t="btn_pay">
+            Confirm & Pay
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const i18n = {
+      en: {
+        driver_info: "Driver Details",
+        first_name: "First Name",
+        last_name: "Last Name",
+        email: "Email Address",
+        license_num: "License Number",
+        dates_title: "Rental Dates",
+        start_date_label: "Start Date",
+        end_date_label: "End Date",
+        delivery_title: "Pickup Method",
+        at_dealer: "Office Pickup",
+        at_home: "Home Delivery",
+        address: "Delivery Address",
+        payment_title: "Payment Method",
+        pay_visa: "Visa / Card",
+        pay_cash: "Cash on Pickup",
+        cash_msg: "Payment will be collected at the pickup point.",
+        daily: "Daily Rate",
+        subtotal: "Subtotal",
+        fees: "Service Fees",
+        total: "Total",
+        btn_pay: "Confirm & Pay",
+        btn_res: "Reserve Now",
+        car_ready: "Vehicle Details Loaded",
+        lang: "English",
+        currency: "EGP",
+        days_label: "days",
+      },
+      ar: {
+        driver_info: "بيانات السائق",
+        first_name: "الاسم الأول",
+        last_name: "الاسم الأخير",
+        email: "البريد الإلكتروني",
+        license_num: "رقم الرخصة",
+        dates_title: "تواريخ الإيجار",
+        start_date_label: "تاريخ البدء",
+        end_date_label: "تاريخ الانتهاء",
+        delivery_title: "طريقة الاستلام",
+        at_dealer: "استلام من المكتب",
+        at_home: "توصيل للمنزل",
+        address: "عنوان التوصيل",
+        payment_title: "طريقة الدفع",
+        pay_visa: "فيزا / بطاقة",
+        pay_cash: "دفع نقدي",
+        cash_msg: "سيتم تحصيل المبلغ عند نقطة الاستلام.",
+        daily: "السعر اليومي",
+        subtotal: "المجموع الفرعي",
+        fees: "رسوم الخدمة",
+        total: "الإجمالي",
+        btn_pay: "تأكيد ودفع",
+        btn_res: "احجز الآن",
+        car_ready: "تم تحميل بيانات السيارة",
+        lang: "العربية",
+        currency: "جنيه",
+        days_label: "يوم",
+      },
+    };
+
+    let currentLang = "en";
+
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "ar" : "en";
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.getElementById("lang-text").innerText = i18n[currentLang].lang;
+
+      document.querySelectorAll("[data-t]").forEach((el) => {
+        el.innerText = i18n[currentLang][el.getAttribute("data-t")];
+      });
+
+      updateSummaryDisplay();
+
+      const isVisa = document
+        .getElementById("pay-visa")
+        .classList.contains("active");
+      document.getElementById("book-btn").innerText = isVisa
+        ? i18n[currentLang].btn_pay
+        : i18n[currentLang].btn_res;
+    }
+
+    const SERVICE_FEES = 150;
+
+    function getDailyPrice() {
+      const urlParams = new URLSearchParams(window.location.search);
+      return parseFloat(urlParams.get("price")) || 0;
+    }
+
+    function getSelectedDays() {
+      const startEl = document.getElementById("startDate");
+      const endEl = document.getElementById("endDate");
+      if (!startEl || !endEl || !startEl.value || !endEl.value) return 0;
+      const start = new Date(startEl.value);
+      const end = new Date(endEl.value);
+      const diff = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
+      return diff > 0 ? diff : 0;
+    }
+
+    function updateSummaryDisplay() {
+      const daily = getDailyPrice();
+      const days = getSelectedDays();
+      const subtotal = daily * days;
+      const total = subtotal + SERVICE_FEES;
+      const curr = i18n[currentLang].currency;
+      const daysLabel = i18n[currentLang].days_label;
+
+      document.getElementById("sum-price").innerText =
+        `${daily.toLocaleString()} ${curr}`;
+      document.getElementById("sum-subtotal-label").innerText =
+        days > 0
+          ? `${days} ${daysLabel} × ${daily.toLocaleString()}`
+          : i18n[currentLang].subtotal;
+      document.getElementById("sum-subtotal").innerText =
+        `${subtotal.toLocaleString()} ${curr}`;
+      document.getElementById("sum-total").innerText =
+        `${total.toLocaleString()} ${curr}`;
+
+      const info = document.getElementById("dates-info");
+      if (info) {
+        info.innerText =
+          days > 0
+            ? `Renting for ${days} ${daysLabel}.`
+            : "Pick a start and end date.";
+      }
+    }
+
+    function initDatePickers() {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const fmt = (d) => d.toISOString().split("T")[0];
+
+      const maxStart = new Date(today);
+      maxStart.setFullYear(maxStart.getFullYear() + 1);
+
+      const startEl = document.getElementById("startDate");
+      const endEl = document.getElementById("endDate");
+      startEl.min = fmt(today);
+      startEl.max = fmt(maxStart);
+      startEl.value = fmt(today);
+
+      const tomorrow = new Date(today);
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      endEl.value = fmt(tomorrow);
+
+      function syncEndDateConstraints() {
+        if (!startEl.value) return;
+        const start = new Date(startEl.value + "T12:00:00");
+        const minEnd = new Date(start);
+        minEnd.setDate(minEnd.getDate() + 1);
+        endEl.min = fmt(minEnd);
+        const maxEnd = new Date(start);
+        maxEnd.setDate(maxEnd.getDate() + 365);
+        endEl.max = fmt(maxEnd);
+        if (endEl.value) {
+          const endD = new Date(endEl.value + "T12:00:00");
+          if (endD <= start) endEl.value = fmt(minEnd);
+          if (endD > maxEnd) endEl.value = fmt(maxEnd);
+        }
+      }
+
+      syncEndDateConstraints();
+
+      startEl.addEventListener("change", () => {
+        syncEndDateConstraints();
+        updateSummaryDisplay();
+      });
+      endEl.addEventListener("input", updateSummaryDisplay);
+      endEl.addEventListener("change", updateSummaryDisplay);
+    }
+
+    function setDelivery(type) {
+      const isHome = type === "home";
+      document.getElementById("del-home").classList.toggle("active", isHome);
+      document
+        .getElementById("del-dealer")
+        .classList.toggle("active", !isHome);
+      document.getElementById("address-container").style.display = isHome
+        ? "block"
+        : "none";
+      const addr = document.getElementById("deliveryAddress");
+      if (addr) addr.required = isHome;
+    }
+
+    function setPayment(type) {
+      const isVisa = type === "visa";
+      document.getElementById("pay-visa").classList.toggle("active", isVisa);
+      document.getElementById("pay-cash").classList.toggle("active", !isVisa);
+      document.getElementById("card-inputs").style.display = isVisa
+        ? "grid"
+        : "none";
+      document.getElementById("cash-note").style.display = isVisa
+        ? "none"
+        : "block";
+      document.getElementById("book-btn").innerText = isVisa
+        ? i18n[currentLang].btn_pay
+        : i18n[currentLang].btn_res;
+    }
+
+    window.onload = () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get("car"))
+        document.getElementById("sum-name").innerText = urlParams.get("car");
+      initDatePickers();
+      setDelivery("dealer");
+      updateSummaryDisplay();
+    };
+  </script>
+  <script>
+    const API_URL = "http://localhost:5000/api";
+    const token = localStorage.getItem("token");
+
+    // Check authentication
+    if (!token) {
+      alert("Please login to continue with booking");
+      window.location.href = "register.html";
+    }
+
+    // Get car details from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const carId = urlParams.get("car_id");
+    const carName = urlParams.get("car");
+    const price = urlParams.get("price");
+
+    // Handle booking submission
+    document
+      .getElementById("book-btn")
+      .addEventListener("click", async () => {
+        const report = (el) => {
+          if (!el.checkValidity()) {
+            el.reportValidity();
+            return false;
+          }
+          return true;
+        };
+
+        const driverFields = [
+          "driverFirst",
+          "driverLast",
+          "driverEmail",
+          "driverLicense",
+        ];
+        for (const id of driverFields) {
+          if (!report(document.getElementById(id))) return;
+        }
+
+        const firstName = document.getElementById("driverFirst").value.trim();
+        const lastName = document.getElementById("driverLast").value.trim();
+        const licenseNumber = document
+          .getElementById("driverLicense")
+          .value.trim();
+
+        const isDelivery = document
+          .getElementById("del-home")
+          .classList.contains("active");
+        const deliveryMethod = isDelivery ? "delivery" : "pickup";
+        const deliveryAddressEl = document.getElementById("deliveryAddress");
+        const deliveryAddress = isDelivery
+          ? deliveryAddressEl && deliveryAddressEl.value.trim()
+          : null;
+
+        const isVisa = document
+          .getElementById("pay-visa")
+          .classList.contains("active");
+        const paymentMethod = isVisa ? "card" : "cash";
+
+        if (isVisa) {
+          for (const id of ["cardNumber", "cardExpiry", "cardCvv"]) {
+            if (!report(document.getElementById(id))) return;
+          }
+        }
+
+        const startDate = document.getElementById("startDate").value;
+        const endDate = document.getElementById("endDate").value;
+
+        if (!startDate || !endDate) {
+          alert("Please select both a start date and an end date.");
+          return;
+        }
+        const startD = new Date(startDate + "T12:00:00");
+        const endD = new Date(endDate + "T12:00:00");
+        if (endD <= startD) {
+          alert("End date must be at least one day after the start date.");
+          document.getElementById("endDate").reportValidity();
+          return;
+        }
+        const maxSpan = new Date(startD);
+        maxSpan.setDate(maxSpan.getDate() + 365);
+        if (endD > maxSpan) {
+          alert("Rentals cannot exceed 365 days.");
+          return;
+        }
+        if (isDelivery && deliveryAddressEl && !report(deliveryAddressEl))
+          return;
+        if (isDelivery && !deliveryAddress) {
+          alert("Please enter a full delivery address.");
+          return;
+        }
+        const bookingData = {
+          car_id: carId,
+          driver_first_name: firstName,
+          driver_last_name: lastName,
+          driver_license: licenseNumber,
+          start_date: startDate,
+          end_date: endDate,
+          delivery_method: deliveryMethod === "delivery" ? "home" : "pickup",
+          delivery_address: deliveryAddress,
+          payment_method: paymentMethod,
+        };
+
+        try {
+          const response = await fetch(`${API_URL}/bookings`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify(bookingData),
+          });
+
+          const data = await response.json();
+
+          if (data.success) {
+            alert(
+              `Booking successful! Your booking reference: ${data.booking.booking_reference}`,
+            );
+            window.location.href = "homepagrerentcar.html";
+          } else {
+            alert(data.message || "Booking failed");
+          }
+        } catch (error) {
+          console.error("Error:", error);
+          alert("Network error. Please try again.");
+        }
+      });
+
+    // Load car details
+    async function loadCarDetails() {
+      try {
+        const response = await fetch(`${API_URL}/cars/${carId}`);
+        const data = await response.json();
+
+        if (data.success) {
+          document.getElementById("sum-name").innerText =
+            `${data.car.Brand} ${data.car.Model}`;
+          const p =
+            data.car.PricePerDay != null
+              ? data.car.PricePerDay
+              : parseFloat(price) || 0;
+          const qs = new URLSearchParams(window.location.search);
+          qs.set("price", String(p));
+          history.replaceState(
+            null,
+            "",
+            `${location.pathname}?${qs.toString()}`,
+          );
+          updateSummaryDisplay();
+        }
+      } catch (error) {
+        console.error("Error loading car:", error);
+      }
+    }
+
+    if (carId) {
+      loadCarDetails();
+    }
+
+    (function formatPaymentInputs() {
+      const cn = document.getElementById("cardNumber");
+      const cv = document.getElementById("cardCvv");
+      const ex = document.getElementById("cardExpiry");
+      if (cn)
+        cn.addEventListener("input", () => {
+          cn.value = cn.value.replace(/\D/g, "").slice(0, 19);
+        });
+      if (cv)
+        cv.addEventListener("input", () => {
+          cv.value = cv.value.replace(/\D/g, "").slice(0, 4);
+        });
+      if (ex)
+        ex.addEventListener("input", () => {
+          let v = ex.value.replace(/\D/g, "").slice(0, 4);
+          if (v.length >= 2) v = v.slice(0, 2) + "/" + v.slice(2);
+          ex.value = v;
+        });
+    })();
+  </script>
+</body>
+
+</html>

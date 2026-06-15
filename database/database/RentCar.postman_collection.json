@@ -1,0 +1,120 @@
+{
+    "info": {
+        "name": "RentCar API",
+        "description": "The 6 endpoints actually called by the RentCar HTML frontend.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+        "_postman_id": "rentcar-api-collection"
+    },
+    "variable": [
+        { "key": "baseUrl", "value": "http://localhost:5000", "type": "string" },
+        { "key": "token", "value": "", "type": "string" },
+        { "key": "carId", "value": "2000", "type": "string" },
+        { "key": "dealershipId", "value": "1000", "type": "string" }
+    ],
+    "item": [
+        {
+            "name": "Health check",
+            "request": {
+                "method": "GET",
+                "url": { "raw": "{{baseUrl}}/api/health", "host": ["{{baseUrl}}"], "path": ["api", "health"] }
+            }
+        },
+        {
+            "name": "Auth - Register",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "const res = pm.response.json();",
+                            "if (res.token) { pm.collectionVariables.set('token', res.token); }",
+                            "pm.test('register ok', () => pm.expect(res.success).to.be.true);"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"name\": \"Ahmed Mansour\",\n  \"email\": \"ahmed@example.com\",\n  \"phone\": \"+201234567890\",\n  \"password\": \"password123\"\n}"
+                },
+                "url": { "raw": "{{baseUrl}}/api/auth/register", "host": ["{{baseUrl}}"], "path": ["api", "auth", "register"] }
+            }
+        },
+        {
+            "name": "Auth - Login",
+            "event": [
+                {
+                    "listen": "test",
+                    "script": {
+                        "type": "text/javascript",
+                        "exec": [
+                            "const res = pm.response.json();",
+                            "if (res.token) { pm.collectionVariables.set('token', res.token); }",
+                            "pm.test('login ok', () => pm.expect(res.success).to.be.true);"
+                        ]
+                    }
+                }
+            ],
+            "request": {
+                "method": "POST",
+                "header": [{ "key": "Content-Type", "value": "application/json" }],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"email\": \"ahmed@example.com\",\n  \"password\": \"password123\"\n}"
+                },
+                "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+            }
+        },
+        {
+            "name": "Dealerships - List all",
+            "request": {
+                "method": "GET",
+                "url": { "raw": "{{baseUrl}}/api/dealerships", "host": ["{{baseUrl}}"], "path": ["api", "dealerships"] }
+            }
+        },
+        {
+            "name": "Cars - List by dealership",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "{{baseUrl}}/api/cars?dealership_id={{dealershipId}}",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["api", "cars"],
+                    "query": [
+                        { "key": "dealership_id", "value": "{{dealershipId}}" }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "Cars - Get by id",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "{{baseUrl}}/api/cars/{{carId}}",
+                    "host": ["{{baseUrl}}"],
+                    "path": ["api", "cars", "{{carId}}"]
+                }
+            }
+        },
+        {
+            "name": "Bookings - Create",
+            "request": {
+                "method": "POST",
+                "header": [
+                    { "key": "Content-Type", "value": "application/json" },
+                    { "key": "Authorization", "value": "Bearer {{token}}" }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"car_id\": {{carId}},\n  \"driver_first_name\": \"Ahmed\",\n  \"driver_last_name\": \"Mansour\",\n  \"driver_license\": \"DL-EG-12345\",\n  \"start_date\": \"2026-06-01\",\n  \"end_date\": \"2026-06-07\",\n  \"delivery_method\": \"pickup\",\n  \"delivery_address\": null,\n  \"payment_method\": \"card\"\n}"
+                },
+                "url": { "raw": "{{baseUrl}}/api/bookings", "host": ["{{baseUrl}}"], "path": ["api", "bookings"] }
+            }
+        }
+    ]
+}

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentCar | Premium Rental Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Noto+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #00b3a4;
+            --dark: #0f172a;
+            --footer-bg: #111827;
+            --gray-text: #94a3b8;
+            --light-bg: #f8fafc;
+            --white: #ffffff;
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            --transition: all 0.4s ease;
+        }
+
+        [lang="ar"] { font-family: 'Noto Sans Arabic', sans-serif; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background: var(--light-bg); color: var(--dark); transition: direction 0.3s ease; }
+
+        header {
+            background: var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .logo { font-size: 24px; font-weight: 800; color: white; letter-spacing: -1px; }
+
+        .nav-container { display: flex; align-items: center; gap: 30px; }
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav a { text-decoration: none; color: white; font-weight: 600; font-size: 15px; }
+
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 5px 10px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .lang-switch:hover { background: rgba(255,255,255,0.1); }
+
+        .login-btn {
+            background: white;
+            color: var(--primary);
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .hero { padding: 60px 0; }
+        .hero-box { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; width: 90%; max-width: 1200px; margin: auto;}
+        .hero-text h1 { font-size: 56px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+        .hero-slider { height: 400px; border-radius: 24px; overflow: hidden; position: relative; box-shadow: var(--card-shadow);}
+        .hero-slider .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s; }
+        .hero-slider .slide.active { opacity: 1; }
+        .hero-slider img { width: 100%; height: 100%; object-fit: cover; }
+
+        .partners { padding: 80px 0; background: white; }
+        .partners-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; width: 90%; max-width: 1200px; margin: auto; }
+        .partner-card { border: 1px solid #f1f5f9; border-radius: 20px; padding: 25px; text-align: center; transition: var(--transition); }
+        .partner-card img { max-width: 100px; height: 40px; object-fit: contain; margin-bottom: 12px; }
+        .partner-card h3 { font-size: 14px; color: var(--dark); }
+
+        .locations { padding: 80px 0; }
+        .location-container { width: 90%; max-width: 1200px; margin: auto; }
+        .locations-page { display: none; grid-template-columns: repeat(3, 1fr); gap: 25px; animation: fadeIn 0.5s ease; }
+        .locations-page.active { display: grid; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .location-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: var(--card-shadow); }
+        .location-card img { width: 100%; height: 200px; object-fit: cover; }
+        .location-info { padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .location-info a { background: var(--primary); color: white; text-decoration: none; padding: 10px 18px; border-radius: 12px; font-weight: 600; font-size: 13px; }
+
+        .pagination-dots { margin-top: 40px; display: flex; justify-content: center; gap: 12px; }
+        .dot { width: 12px; height: 12px; background: #e2e8f0; border-radius: 50%; cursor: pointer; }
+        .dot.active { background: var(--primary); width: 30px; border-radius: 10px; }
+
+        footer { background: var(--footer-bg); padding: 80px 0 40px 0; color: #ffffff; }
+        .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 60px; }
+        .footer-logo { font-size: 32px; font-weight: 800; color: var(--primary); }
+        .footer-links { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 60px; }
+        .footer-links a { text-decoration: none; color: var(--gray-text); font-size: 15px; display: block; margin-bottom: 15px; }
+        .app-section { text-align: left; padding-left: 40px; }
+        [dir="rtl"] .app-section { text-align: right; padding-left: 0; padding-right: 40px; }
+        .app-section h4 { margin-bottom: 25px; font-size: 18px; font-weight: 700; color: white; }
+        .app-buttons { display: flex; gap: 15px; }
+        .app-buttons img { height: 42px; border-radius: 6px; cursor: pointer; }
+        .footer-bottom { padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; }
+        .social-links { display: flex; gap: 20px; }
+        .social-links a { width: 40px; height: 40px; background: rgba(255,255,255,0.05); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; }
+
+        @media (max-width: 900px) {
+            .footer-top { flex-direction: column; gap: 40px; }
+            .hero-box { grid-template-columns: 1fr; }
+            .partners-grid, .locations-page { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo">RentCar</div>
+        <div class="nav-container">
+            <nav>
+                <ul>
+                    <li><a href="homepagrerentcar.html" data-t="home">Home</a></li>
+                    <li><a href="carpage.html" data-t="cars">Cars</a></li>
+                
+                </ul>
+            </nav>
+            <div class="lang-switch" onclick="toggleLanguage()">
+                <i class="fas fa-globe"></i>
+                <span id="lang-text">English</span>
+            </div>
+            <a href="register.html" class="login-btn" data-t="login">Login</a>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-box">
+        <div class="hero-text">
+            <h1 data-t="hero_title">Rent Cars Easily and Instantly</h1>
+            <p data-t="hero_sub">Choose from premium cars with fast booking and trusted rental offices.</p>
+        </div>
+        <div class="hero-slider">
+            <div class="slide active"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=1000"></div>
+            <div class="slide"><img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&q=80&w=1000"></div>
+        </div>
+    </div>
+</section>
+
+<section class="partners">
+    <div class="container">
+        <h2 style="text-align:center; font-size: 32px; margin-bottom: 40px;" data-t="dealers_title">Our Dealerships</h2>
+        <div class="partners-grid">
+            <div class="partner-card"><img src="https://tse2.mm.bing.net/th/id/OIP.CVhQ159vd_nsd8D7lwyawAAAAA?w=234&h=234&rs=1&pid=ImgDetMain&o=7&rm=3"><h3>Ghabbour Auto</h3></div>
+            <div class="partner-card"><img src="https://tse2.mm.bing.net/th/id/OIP.fdXVfHTmoy5cUjQgXWC3uAHaD3?rs=1&pid=ImgDetMain&o=7&rm=3"><h3>E.I.M</h3></div>
+            <div class="partner-card"><img src="https://tse1.mm.bing.net/th/id/OIP.zBvHMqYTaTgzWtFaKfIPWgHaGC?rs=1&pid=ImgDetMain&o=7&rm=3"><h3>Al Mansour</h3></div>
+            <div class="partner-card"><img src="https://tse4.mm.bing.net/th/id/OIP.-OXm0DchRqidDAXBDI1hsgHaET?rs=1&pid=ImgDetMain&o=7&rm=3"><h3>Ezz Elarab</h3></div>
+            <div class="partner-card"><img src="https://tse4.mm.bing.net/th/id/OIP.0kOY0EgEtx4lpR8l9dlwfwAAAA?rs=1&pid=ImgDetMain&o=7&rm=3"><h3>Egyptian Auto</h3></div>
+            <div class="partner-card"><img src="https://tse3.mm.bing.net/th/id/OIP.T-a1DIURfWsHj6rpwn9V8AHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"><h3>Abou Ghaly</h3></div>
+            <div class="partner-card"><img src="https://th.bing.com/th/id/OIP.cSmkCDfIaJjnnqxoztlaygHaEK?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"><h3>Kasrawy Group</h3></div>
+            <div class="partner-card"><img src="https://tse2.mm.bing.net/th/id/OIP.KC644pmM91w-o6QZ-3_LWQHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"><h3>SMG Auto</h3></div>
+        </div>
+    </div>
+</section>
+
+<section class="locations">
+    <div class="location-container">
+        <h2 style="font-size: 32px; margin-bottom: 30px;" data-t="loc_title">Popular Locations</h2>
+        <div class="locations-page active" id="page1">
+            <div class="location-card">
+                <img src="https://tse1.mm.bing.net/th/id/OIP.EtArcmxspDT2QgNDZQy3CQHaE8?rs=1&pid=ImgDetMain&o=7&rm=3">
+                <div class="location-info"><h3 data-t="cairo">Cairo</h3><a href="carpage.html" data-t="find">Find The Car Here</a></div>
+            </div>
+            <div class="location-card">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.oN8ENo5J7pwsiX0KEQ052AHaEn?rs=1&pid=ImgDetMain&o=7&rm=3">
+                <div class="location-info"><h3 data-t="nasr">Nasr City</h3><a href="carpage.html" data-t="find">Find The Car Here</a></div>
+            </div>
+            <div class="location-card">
+                <img src="https://i.natgeofe.com/n/535f3cba-f8bb-4df2-b0c5-aaca16e9ff31/giza-plateau-pyramids.jpg?w=1200">
+                <div class="location-info"><h3 data-t="giza">Giza</h3><a href="carpage.html" data-t="find">Find The Car Here</a></div>
+            </div>
+        </div>
+        <div class="locations-page" id="page2">
+            <div class="location-card">
+                <img src="https://tse1.mm.bing.net/th/id/OIP.Bp8LHJ7ZYSaDf6GBJIOfEAHaE_?w=507&h=342&rs=1&pid=ImgDetMain&o=7&rm=3">
+                <div class="location-info"><h3 data-t="helio">Heliopolis</h3><a href="carpage.html" data-t="find">Find The Car Here</a></div>
+            </div>
+            <div class="location-card">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.xiJ5w21hnzuLTWBA3nsD0gHaEx?rs=1&pid=ImgDetMain&o=7&rm=3">
+                <div class="location-info"><h3 data-t="alex">Alexandria</h3><a href="carpage.html" data-t="find">Find The Car Here</a></div>
+            </div>
+        </div>
+        <div class="pagination-dots">
+            <div class="dot active" onclick="switchPage(1)"></div>
+            <div class="dot" onclick="switchPage(2)"></div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="navbar" style="flex-direction: column; width: 90%; max-width: 1200px;">
+        <div class="footer-top" style="width: 100%;">
+            <div class="footer-logo">L</div>
+            <div class="footer-links">
+                <div>
+                    <a href="#" data-t="partner">Become a partner</a>
+                    <a href="#" data-t="privacy">Privacy policy</a>
+                </div>
+                <div>
+                    <a href="#" data-t="about">About RentCar</a>
+                    <a href="#" data-t="join">Join us</a>
+                </div>
+                <div>
+                    <a href="#" data-t="terms">Terms & conditions</a>
+                </div>
+            </div>
+            <div class="app-section">
+                <h4 data-t="app_title">Discover our app!</h4>
+                <div class="app-buttons">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="App Store">
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom" style="width: 100%;">
+            <div>
+                <p class="copyright-text" data-t="copy">Copyright © 2026. All rights reserved</p>
+                <p class="api-version">Api Version 6.56.3</p>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const i18n = {
+        en: {
+            home: "Home", cars: "Cars", offers: "Offers", contact: "Contact", login: "Login",
+            hero_title: "Rent Cars Easily Anywhere", hero_sub: "Choose from premium cars with fast booking and trusted rental offices.",
+            dealers_title: "Our Dealerships", loc_title: "Popular Locations", find: "Find The Car Here",
+            cairo: "Cairo", nasr: "Nasr City", giza: "Giza", helio: "Heliopolis", alex: "Alexandria",
+            partner: "Become a partner", privacy: "Privacy policy", about: "About RentCar", join: "Join us", terms: "Terms & conditions",
+            app_title: "Discover our app!", copy: "Copyright © 2026. All rights reserved", lang: "English"
+        },
+        ar: {
+            home: "الرئيسية", cars: "السيارات", offers: "العروض", contact: "اتصل بنا", login: "تسجيل الدخول",
+            hero_title: "استأجر سيارة بسهولة في أي مكان", hero_sub: "اختر من بين أفضل السيارات مع حجز سريع ومكاتب تأجير موثوقة.",
+            dealers_title: "وكالاتنا", loc_title: "المواقع الشائعة", find: "ابحث عن سيارة هنا",
+            cairo: "القاهرة", nasr: "مدينة نصر", giza: "الجيزة", helio: "مصر الجديدة", alex: "الإسكندرية",
+            partner: "كن شريكاً", privacy: "سياسة الخصوصية", about: "عن رنت كار", join: "انضم إلينا", terms: "الشروط والأحكام",
+            app_title: "اكتشف تطبيقنا!", copy: "حقوق النشر © 2026. جميع الحقوق محفوظة", lang: "العربية"
+        }
+    };
+
+    let currentLang = 'en';
+
+    function toggleLanguage() {
+        currentLang = currentLang === 'en' ? 'ar' : 'en';
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+        document.getElementById('lang-text').innerText = i18n[currentLang].lang;
+        document.querySelectorAll('[data-t]').forEach(el => {
+            const key = el.getAttribute('data-t');
+            if (i18n[currentLang][key]) el.innerText = i18n[currentLang][key];
+        });
+    }
+
+    const slides = document.querySelectorAll('.slide');
+    let hIdx = 0;
+    setInterval(() => {
+        slides[hIdx].classList.remove('active');
+        hIdx = (hIdx + 1) % slides.length;
+        slides[hIdx].classList.add('active');
+    }, 4000);
+
+    function switchPage(p) {
+        document.getElementById('page1').classList.toggle('active', p === 1);
+        document.getElementById('page2').classList.toggle('active', p === 2);
+        const dots = document.querySelectorAll('.dot');
+        dots.forEach((d, i) => d.classList.toggle('active', i === (p-1)));
+    }
+</script>
+
+</body>
+</html>

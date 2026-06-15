@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentCar | Access Your Account</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Noto+Sans+Arabic:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #00b3a4;
+            --primary-dark: #008f83;
+            --dark: #0f172a;
+            --muted: #64748b;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --radius: 20px;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            --error: #ef4444;
+            --success: #10b981;
+        }
+
+        [lang="ar"] {
+            font-family: 'Noto Sans Arabic', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--dark);
+            transition: direction 0.3s ease;
+        }
+
+        header {
+            background: var(--primary);
+            height: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 5px 10px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .lang-switch:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .auth-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .auth-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 12px 0;
+            cursor: pointer;
+            color: var(--muted);
+            width: 50%;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+            margin-bottom: -2px;
+        }
+
+        .form-panel {
+            display: none;
+        }
+
+        .form-panel.active-panel {
+            display: block;
+            animation: fade 0.4s ease;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: block;
+            color: var(--dark);
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            background: #f0fdfa;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .switch-link {
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #111827;
+            color: #94a3b8;
+            padding: 40px 0;
+            margin-top: auto;
+        }
+
+        .footer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        @media(max-width: 768px) {
+            .menu {
+                display: none;
+            }
+
+            .footer-row {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container nav">
+            <a href="homepagrerentcar.html" class="logo">RentCar</a>
+            <div class="nav-right">
+                <ul class="menu">
+                    <li><a href="homepagrerentcar.html" data-t="home">Home</a></li>
+                    <li><a href="carpage.html" data-t="cars">Cars</a></li>
+
+                </ul>
+                <div class="lang-switch" onclick="toggleLanguage()">
+                    <i class="fas fa-globe"></i>
+                    <span id="lang-text">English</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="auth-section">
+        <div class="auth-card">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="signin" data-t="signin_tab">Sign In</button>
+                <button class="tab-btn" data-tab="register" data-t="register_tab">Register</button>
+            </div>
+
+            <div id="signin-panel" class="form-panel active-panel">
+                <form id="signinForm">
+                    <div class="form-group">
+                        <label data-t="email_label">Email Address</label>
+                        <input type="email" id="signinEmail" name="email" required autocomplete="email"
+                            pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+                            title="Valid email, e.g. name@domain.com" placeholder="e.g. ahmed@mail.com">
+                    </div>
+                    <div class="form-group">
+                        <label data-t="pass_label">Password</label>
+                        <input type="password" id="signinPassword" name="password" required minlength="6" maxlength="128"
+                            pattern=".{6,128}" title="At least 6 characters" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="submit-btn" data-t="signin_btn">Sign In</button>
+                    <div style="text-align:center; margin-top:25px; font-size: 0.9rem;">
+                        <span data-t="no_account">Don't have an account?</span>
+                        <span class="switch-link" data-switch="register" data-t="create_one">Create one</span>
+                    </div>
+                </form>
+            </div>
+
+            <div id="register-panel" class="form-panel">
+                <form id="registerForm">
+                    <div class="form-group"><label data-t="name_label">Full Name</label><input type="text"
+                            id="registerName" name="name" required minlength="2" maxlength="80" autocomplete="name"
+                            pattern="[A-Za-z\u0600-\u06FF][A-Za-z\u0600-\u06FF\s'\-]{1,79}"
+                            title="2–80 characters: letters (Arabic or English), spaces, hyphen, or apostrophe"
+                            placeholder="Ahmed Mansour"></div>
+                    <div class="form-group"><label data-t="email_label">Email</label><input type="email"
+                            id="registerEmail" name="email" required autocomplete="email"
+                            pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}"
+                            title="Valid email address" placeholder="ahmed@example.com"></div>
+                    <div class="form-group"><label data-t="phone_label">Phone</label><input type="tel"
+                            id="registerPhone" name="phone" required inputmode="tel" autocomplete="tel"
+                            pattern="^(\\+201[0-9]{9}|01[0-9]{9})$"
+                            title="Egypt mobile: 11 digits, e.g. 01012345678 or +201012345678"
+                            placeholder="01XXXXXXXXX or +201XXXXXXXXX"></div>
+                    <div class="form-group"><label data-t="pass_label">Password</label><input type="password"
+                            id="registerPassword" name="new-password" required minlength="6" maxlength="128"
+                            autocomplete="new-password" pattern="(?=.*[A-Za-z])(?=.*\d).{6,128}"
+                            title="At least 6 characters, including at least one letter and one number"
+                            placeholder="Min 6 chars, letter + number"></div>
+                    <button type="submit" class="submit-btn" data-t="reg_btn">Create Account</button>
+                    <div style="text-align:center; margin-top:25px; font-size: 0.9rem;">
+                        <span data-t="have_account">Already have an account?</span>
+                        <span class="switch-link" data-switch="signin" data-t="signin_tab">Sign In</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-row">
+            <p data-t="copy">&copy; 2026 RentCar. All rights reserved.</p>
+            <ul class="footer-links">
+                <li><a href="#" data-t="privacy">Privacy</a></li>
+                <li><a href="#" data-t="terms">Terms</a></li>
+                <li><a href="#" data-t="contact">Contact</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script>
+        const i18n = {
+            en: {
+                home: "Home", cars: "Cars", locations: "Locations", lang: "English",
+                signin_tab: "Sign In", register_tab: "Register", signin_btn: "Sign In", reg_btn: "Create Account",
+                email_label: "Email Address", pass_label: "Password", name_label: "Full Name", phone_label: "Phone",
+                no_account: "Don't have an account?", create_one: "Create one", have_account: "Already have an account?",
+                copy: "© 2026 RentCar. All rights reserved.", privacy: "Privacy", terms: "Terms", contact: "Contact"
+            },
+            ar: {
+                home: "الرئيسية", cars: "السيارات", locations: "المواقع", lang: "العربية",
+                signin_tab: "تسجيل الدخول", register_tab: "إنشاء حساب", signin_btn: "دخول", reg_btn: "تسجيل",
+                email_label: "البريد الإلكتروني", pass_label: "كلمة المرور", name_label: "الاسم الكامل", phone_label: "رقم الهاتف",
+                no_account: "ليس لديك حساب؟", create_one: "أنشئ حساباً", have_account: "لديك حساب بالفعل؟",
+                copy: "حقوق النشر © 2026 رنت كار. جميع الحقوق محفوظة.", privacy: "الخصوصية", terms: "الشروط", contact: "اتصل بنا"
+            }
+        };
+
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            document.getElementById('lang-text').innerText = i18n[currentLang].lang;
+            document.querySelectorAll('[data-t]').forEach(el => {
+                const key = el.getAttribute('data-t');
+                if (i18n[currentLang][key]) el.innerText = i18n[currentLang][key];
+            });
+        }
+
+        (function () {
+            const signinPanel = document.getElementById('signin-panel');
+            const registerPanel = document.getElementById('register-panel');
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const switchLinks = document.querySelectorAll('.switch-link');
+
+            const setPanel = (panel) => {
+                if (panel === 'signin') {
+                    signinPanel.classList.add('active-panel'); registerPanel.classList.remove('active-panel');
+                    tabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === 'signin'));
+                } else {
+                    signinPanel.classList.remove('active-panel'); registerPanel.classList.add('active-panel');
+                    tabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === 'register'));
+                }
+            };
+
+            tabBtns.forEach(btn => btn.onclick = () => setPanel(btn.dataset.tab));
+            switchLinks.forEach(link => link.onclick = () => setPanel(link.dataset.switch));
+        })();
+    </script>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        document.getElementById('registerPhone').addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/\s/g, '');
+        });
+
+        document.getElementById('signinForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            const email = document.getElementById('signinEmail').value.trim();
+            const password = document.getElementById('signinPassword').value;
+            try {
+                const res = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    alert(data.message || 'Sign in failed.');
+                    return;
+                }
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('user', JSON.stringify(data.user));
+                window.location.href = 'homepagrerentcar.html';
+            } catch (err) {
+                console.error(err);
+                alert('Network error. Is the server running?');
+            }
+        };
+
+        document.getElementById('registerForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+            const name = document.getElementById('registerName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            let phone = document.getElementById('registerPhone').value.replace(/\s+/g, '');
+            const password = document.getElementById('registerPassword').value;
+
+            if (/^01[0-9]{9}$/.test(phone)) {
+                phone = '+20' + phone.slice(1);
+            } else if (!/^\+201[0-9]{9}$/.test(phone)) {
+                alert('Phone must be like 01XXXXXXXXX or +201XXXXXXXXX');
+                return;
+            }
+            try {
+                const res = await fetch(`${API_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, phone, password })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) {
+                    alert(data.message || 'Registration failed.');
+                    return;
+                }
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('user', JSON.stringify(data.user));
+                window.location.href = 'homepagrerentcar.html';
+            } catch (err) {
+                console.error(err);
+                alert('Network error. Is the server running?');
+            }
+        };
+    </script>
+</body>
+
+</html>

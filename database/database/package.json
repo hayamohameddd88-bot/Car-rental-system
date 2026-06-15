@@ -1,0 +1,21 @@
+{
+    "name": "rentcar-backend",
+    "version": "1.0.0",
+    "description": "RentCar — Express + MSSQL backend for the HTML frontend",
+    "main": "config/server.js",
+    "scripts": {
+        "start": "node config/server.js",
+        "dev": "nodemon config/server.js"
+    },
+    "dependencies": {
+        "bcryptjs": "^2.4.3",
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.5",
+        "express": "^4.19.2",
+        "jsonwebtoken": "^9.0.2",
+        "mssql": "^10.0.4"
+    },
+    "devDependencies": {
+        "nodemon": "^3.1.4"
+    }
+}
